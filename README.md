@@ -76,6 +76,24 @@ No files are written. Your terminal or shell can retain output. There
 is no timestamp correlation or time-window rate detection; all counts
 cover only the file or text you supplied.
 
+## Sample output
+
+    $ python3 logcheck.py auth.log --threshold 2
+    Counts cover the entire input, not a time window. Patterns are triage hints, not confirmed attacks. No network requests or changes were made.
+    lines: 4
+    unparsed: 0
+    web_requests: 0
+    ssh_failed: 3
+    ssh_accepted: 1
+    ssh_invalid_user: 0
+    HTTP statuses: {}
+    Path patterns: {}
+    Repeated SSH failures (whole input):
+      203.0.113.7: 3
+
+`--threshold` defaults to 10, so a small log prints the "Repeated SSH failures"
+heading with nothing under it. Pass a lower threshold to see the repeats.
+
 ## Exit codes
 
 - `0`: at least one supported line parsed, whether patterns were found or not
